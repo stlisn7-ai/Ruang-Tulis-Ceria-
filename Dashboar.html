@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Ruang Tulis Ceria</title>
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #fceabb, #f8b500);
+  padding: 20px;
+  text-align: center;
+}
+
+h1{
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+.subjudul{
+  font-size: 18px;
+  color: #34495e;
+  margin-bottom: 30px;
+}
+
+.dashboard{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.card{
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card{
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* ⬅️ INI WAJIB */
+}
+
+.card:hover{
+  transform: translateY(-5px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+}
+
+.icon{
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+
+.judul-menu{
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.deskripsi{
+  font-size: 14px;
+  color: #555;
+}
+
+.icon{
+  width:50px;
+  height:50px;
+  margin:0 auto 10px;
+  background-size:contain;
+  background-repeat:no-repeat;
+  background-position:center;
+}
+
+.icon{
+  background-position: 50% 50%;
+}
+
+
+
+</style>
+
+
+</head>
+
+<body>
+
+<h1>✍️ Ruang Tulis Ceria</h1>
+<p class="subjudul">Pilih materi yang ingin kamu pelajari</p>
+
+<div class="dashboard">
+
+  <div class="card" onclick="bukaMenu('Tanda titik.html')">
+    <div class="icon">🔵</div>
+    <div class="judul-menu">Menu 1</div>
+    <div class="deskripsi">Tanda Titik (.)</div>
+  </div>
+
+  <div class="card" onclick="bukaMenu('Tanda koma.html')">
+    <div class="icon"><img src="gambar/tanda-koma.png" width="50"></div>
+    <div class="judul-menu">Menu 2</div>
+    <div class="deskripsi">Tanda koma (,)</div>
+  </div>
+
+  <div class="card" onclick="bukaMenu('Huruf kapital.html')">
+    <div class="icon">🔠</div>
+    <div class="judul-menu">Menu 3</div>
+    <div class="deskripsi">Huruf Kapital</div>
+  </div>
+
+  <div class="card" onclick="bukaMenu('Kalimat SPOK.html')">
+    <div class="icon">🧩</div>
+    <div class="judul-menu">Menu 4</div>
+    <div class="deskripsi">Kalimat SPOK</div>
+  </div>
+
+  <div class="card" onclick="bukaMenu('menulis dari gambar.html')">
+    <div class="icon">🖼️</div>
+    <div class="judul-menu">Menu 5</div>
+    <div class="deskripsi">Menulis dari gambar</div>
+  </div>
+
+  <div class="card" onclick="bukaMenu('Ayo Perbaiki Kalimat.html')">
+    <div class="icon">✅</div>
+    <div class="judul-menu">Menu 6</div>
+    <div class="deskripsi">Ayo Perbaiki Kalimat!</div>
+  </div>
+
+</div>
+
+<script>
+function bukaMenu(file){
+  window.location.href = file;
+}
+
+</script>
+
+</body>
+</html>

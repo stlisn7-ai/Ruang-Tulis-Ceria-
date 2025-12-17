@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Ruang Tulis Ceria – Menulis dari Gambar</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      padding: 20px;
+    }
+    .box {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 600px;
+      margin: auto;
+      margin-bottom: 20px;
+    }
+    .menu-btn {
+      display: inline-block;
+      margin-right: 10px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 6px;
+      background: #4CAF50;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .menu-btn.blue { background: #2196F3; }
+    .latihan { display: block; } /* supaya langsung terlihat */
+
+    @keyframes shake {
+      0% { transform: translateX(0px); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-5px); }
+      100% { transform: translateX(0px); }
+    }
+
+.input-salah {
+  border: 2px solid red !important;
+  animation: shake 0.3s;
+}
+
+
+    textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      resize: vertical;
+    }
+    .gambar-pilih {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 10px;
+  cursor: pointer;
+  border: 3px solid transparent;
+}
+
+.gambar-pilih:hover {
+  border: 3px solid #4CAF50;
+}
+
+.gambar-pilih {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 10px;
+  cursor: pointer;
+  border: 3px solid transparent;
+  transition: 0.2s;
+}
+
+.gambar-pilih:hover {
+  transform: scale(1.05);
+  border-color: #4CAF50;
+}
+
+.btn-kembali{
+  display: inline-block;
+  padding: 10px 16px;
+  background: #f1f1f1;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+}
+  </style>
+  
+</head>
+<body>
+
+<!-- Bintang Global -->
+<div class="box" style="text-align:center;">
+  <h2>🌟 Bintang Belajarku</h2>
+  <p style="font-size:24px;"><span id="bintangGlobal">☆☆☆☆☆☆</span></p>
+</div>
+
+<a href="Dashboar.html" class="btn-kembali">
+  ⬅️ Kembali ke Dashboard
+</a>
+
+<!-- LATIHAN 5 – MENULIS DARI GAMBAR -->
+  <div class="box" id="halamanGambar">
+  <h2>🖼️ Menulis dari Gambar</h2>
+
+  <p>Pilih satu gambar, lalu tulis kalimat atau ceritamu.</p>
+
+  <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center;">
+
+    <img src="gambar/keluarga.png"
+     onclick="bukaMenulis('keluarga', this.src)"
+     id="img-keluarga"
+     class="gambar-pilih">
+
+<img src="gambar/kucing.png"
+     onclick="bukaMenulis('kucing', this.src)"
+     id="img-kucing"
+     class="gambar-pilih">
+
+<img src="gambar/main ayunan.png"
+     onclick="bukaMenulis('main_ayunan', this.src)"
+     id="img-main_ayunan"
+     class="gambar-pilih">
+
+<img src="gambar/makan semangka.png"
+     onclick="bukaMenulis('makan_semangka', this.src)"
+     id="img-makan_semangka"
+     class="gambar-pilih">
+
+<img src="gambar/menyiram tanaman.png"
+     onclick="bukaMenulis('menyiram_tanaman', this.src)"
+     id="img-menyiram_tanaman"
+     class="gambar-pilih">
+
+<img src="gambar/rumah.png"
+     onclick="bukaMenulis('rumah', this.src)"
+     id="img-rumah"
+     class="gambar-pilih">
+
+  </div>
+</div>
+
+  <div class="box" id="lembarMenulis" style="display:none;">
+    <img id="gambarAktif"
+     src=""
+     style="width:100%; max-height:220px; object-fit:contain; border-radius:10px; margin-bottom:10px;">
+
+  <h3 id="judulMenulis"></h3>
+  
+  <p>
+Tulislah <b>minimal 1 kalimat yang jelas</b> tentang gambar.<br>
+Kalimat boleh pendek atau panjang.<br>
+Yang penting:
+<ul>
+  <li>Ada siapa atau apa</li>
+  <li>Ada kegiatan atau penjelasan</li>
+</ul>
+</p>
+
+<p id="arahanMenulis" style="font-style:italic; color:#555;"></p>
+
+  <textarea id="jawabanMenulis" rows="5"
+    style="width:100%; padding:10px;"
+    placeholder="Tulis kalimatmu di sini..."></textarea>
+
+  <br><br>
+  <button class="menu-btn" onclick="cekMenulis()">✅ Selesai Menulis</button>
+  <button class="menu-btn blue" onclick="kembali()">⬅️ Kembali</button>
+
+  <p id="feedbackMenulis" style="font-weight:bold;"></p>
+  <p id="feedbackBahasa" style="color:#e67e22; font-weight:bold;"></p>
+
+</div>
+
+
+<script>
+  const dataGambar = {
+  "keluarga": {
+    jenis: "benda",
+    contoh: "Keluarga saya bahagia."
+  },
+  "rumah": {
+    jenis: "benda",
+    contoh: "Ini rumah saya."
+  },
+  "kucing": {
+    jenis: "aksi",
+    contoh: "Kucing itu bermain."
+  },
+  "main ayunan": {
+    jenis: "aksi",
+    contoh: "Anak itu bermain ayunan."
+  },
+  "menyiram tanaman": {
+    jenis: "aksi",
+    contoh: "Ibu menyiram tanaman."
+  }
+};
+
+
+  // Bintang global
+   let totalBintang = 0;
+  const maksimalBintang = 6;
+  let temaAktif = "";
+  let temaSelesai = [];
+
+  function updateBintang() {
+    let tampilan = "";
+    for (let i = 0; i < maksimalBintang; i++) {
+      tampilan += i < totalBintang ? "⭐" : "☆";
+    }
+    document.getElementById("bintangGlobal").innerText = tampilan;
+  }
+
+  // Suara
+  const suaraTing = new Audio("https://assets.mixkit.co/active_storage/sfx/2000/2000-preview.mp3");
+  const suaraSalah = new Audio("https://assets.mixkit.co/active_storage/sfx/315/315-preview.mp3");
+
+
+function bukaMenulis(judul, srcGambar) {
+  temaAktif = judul;
+
+  document.getElementById("halamanGambar").style.display = "none";
+  document.getElementById("lembarMenulis").style.display = "block";
+
+  document.getElementById("judulMenulis").innerText = "Tema: " + judul;
+  document.getElementById("jawabanMenulis").value = "";
+  document.getElementById("feedbackMenulis").innerText = "";
+
+  // tampilkan gambar
+  const img = document.getElementById("gambarAktif");
+  img.src = srcGambar;
+  img.style.display = "block";
+
+  // 👉 INI LETAK KODE YANG KAMU TANYA
+  const arahan = document.getElementById("arahanMenulis");
+  const jenis = dataGambar[temaAktif]?.jenis;
+
+  if (jenis === "aksi") {
+    arahan.innerText = "Tulislah kalimat tentang kegiatan pada gambar.";
+  } else {
+    arahan.innerText = "Tulislah kalimat tentang apa yang ada di  gambar.";
+  }
+}
+
+
+function kembali() {
+  document.getElementById("lembarMenulis").style.display = "none";
+  document.getElementById("halamanGambar").style.display = "flex";
+}
+
+function cekKapitalDanTitik(teks) {
+  let catatan = [];
+
+  // huruf kapital awal
+  if (teks[0] !== teks[0].toUpperCase()) {
+    catatan.push("Awal kalimat harus huruf kapital.");
+  }
+
+  // tanda titik akhir
+  if (!teks.endsWith(".")) {
+    catatan.push("Kalimat harus diakhiri tanda titik (.)");
+  }
+
+  // huruf setelah titik
+  const pola = /\. [a-z]/;
+  if (pola.test(teks)) {
+    catatan.push("Huruf setelah tanda titik harus kapital.");
+  }
+
+  return catatan;
+}
+
+function efekSalahMenulis() {
+  const input = document.getElementById("jawabanMenulis");
+  input.classList.add("input-salah");
+
+  setTimeout(() => {
+    input.classList.remove("input-salah");
+  }, 300);
+}
+
+function cekMenulis() {
+  const teks = document.getElementById("jawabanMenulis").value.trim();
+  const feedback = document.getElementById("feedbackMenulis");
+  const feedbackBahasa = document.getElementById("feedbackBahasa");
+
+  feedback.innerText = "";
+  feedbackBahasa.innerText = "";
+
+  if (teks.length < 5) {
+    feedback.innerText = "❌ Ayo tulis minimal satu kalimat.";
+    suaraSalah.play();
+    navigator.vibrate?.(300);
+    efekSalahMenulis();
+    return;
+  }
+
+  const hasilCek = cekKapitalDanTitik(teks);
+  if (hasilCek.length > 0) {
+    feedbackBahasa.innerText =
+      "✍️ Perhatikan ya:\n- " + hasilCek.join("\n- ");
+    suaraSalah.play();
+    navigator.vibrate?.(200);
+    efekSalahMenulis();
+    return;
+  }
+
+  // hitung kata
+  const jumlahKata = teks.split(" ").length;
+
+  // tambah bintang
+  if (!temaSelesai.includes(temaAktif)) {
+    totalBintang++;
+    temaSelesai.push(temaAktif);
+    updateBintang();
+    suaraTing.play();
+    navigator.vibrate?.(200);
+  }
+
+  feedback.innerText = "🎉 Hebat! Kalimatmu sudah rapi dan benar.";
+
+  if (jumlahKata >= 4) {
+    feedback.innerText += "\n⭐ Kalimatmu sudah sangat lengkap!";
+  }
+}
+
+</script>
+
+
+</body>
+</html>

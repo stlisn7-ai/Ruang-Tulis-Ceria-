@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Ruang Tulis Ceria – Menu 6</title>
+
+<style>
+body{
+  font-family:Arial, sans-serif;
+  background:#f5f7fa;
+  padding:20px;
+  text-align:center;
+}
+.box{
+  background:white;
+  padding:20px;
+  border-radius:10px;
+  max-width:600px;
+  margin:20px auto;
+  box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+.menu-btn{
+  padding:10px 16px;
+  border:none;
+  border-radius:6px;
+  background:#4CAF50;
+  color:white;
+  cursor:pointer;
+  font-size:16px;
+}
+img{
+  width:100%;
+  max-height:220px;
+  object-fit:contain;
+  border-radius:10px;
+  margin-bottom:10px;
+}
+textarea{
+  width:100%;
+  padding:10px;
+  font-size:16px;
+}
+
+.bintang {
+  font-size: 26px;
+  color: gold;
+  letter-spacing: 4px;
+}
+
+ @keyframes shake {
+      0% { transform: translateX(0px); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-5px); }
+      100% { transform: translateX(0px); }
+    }
+    
+    .input-salah{
+  border:2px solid red;
+  animation: shake 0.3s;
+}
+.btn-kembali{
+  display: inline-block;
+  padding: 10px 16px;
+  background: #f1f1f1;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BINTANG -->
+<div class="box" style="text-align:center;">
+  <h2>🌟 Bintang Belajarku</h2>
+  <p style="font-size:24px;"><span id="bintangGlobal" class="bintang">☆☆☆☆☆☆</span></p>
+</div>
+
+
+
+<!-- MENU AWAL -->
+<div class="box" id="menuAwal">
+  <h2>✍️ Tantangan Menulis Lengkap</h2>
+  <button class="menu-btn" onclick="mulaiLevel1()">▶ Mulai Level 1</button>
+</div>
+
+<!-- LEVEL 1 -->
+<div class="box" id="level1" style="display:none;">
+  <img id="gambarL1">
+  <p id="kalimatSalah" style="color:#c0392b;font-weight:bold"></p>
+  <p id="arahan" style="font-style:italic"></p>
+
+  <textarea id="jawaban" rows="3" placeholder="Perbaiki kalimat di sini..."></textarea><br><br>
+  <button class="menu-btn" onclick="cekJawaban()">✅ Cek Jawaban</button>
+
+  <p id="feedback"></p>
+</div>
+
+<!-- TRANSISI LEVEL -->
+<div class="box" id="transisi" style="display:none;">
+  <h2>🎉 Hebat!</h2>
+  <p>Kamu berhasil memperbaiki semua kalimat.</p>
+  <p>Sekarang, ayo coba level berikutnya ya!</p>
+  <button class="menu-btn" onclick="lanjutKeLevel2()">▶ Lanjut Level 2</button>
+</div>
+
+<!-- LEVEL 2 -->
+<div class="box" id="level2" style="display:none;">
+  <img id="gambarL2">
+  <p id="kalimatL2" style="font-weight:bold"></p>
+  <textarea id="jawabanL2" rows="4" placeholder="Tulis ulang kalimat yang benar..."></textarea><br><br>
+  <button class="menu-btn" onclick="cekLevel2()">✅ Cek Jawaban</button>
+  <p id="feedbackL2"></p>
+</div>
+
+<!-- HASIL -->
+<div class="box" id="hasil" style="display:none;">
+  <h2>🎉 Selesai!</h2>
+  <p id="hasilBintang"></p>
+</div>
+
+<a href="Dashboar.html" class="btn-kembali">
+  ⬅️ Kembali ke Dashboard
+</a>
+
+
+<script>
+
+let kalimatAktif = "";
+
+const daftarNama = ["Adit", "Lala", "Bunga", "Rendi", "Salsa"];
+
+const suaraSalah = new Audio("https://assets.mixkit.co/active_storage/sfx/315/315-preview.mp3");
+const suaraTing = new Audio("https://assets.mixkit.co/active_storage/sfx/2000/2000-preview.mp3");
+
+function efekSalah(el){
+  suaraSalah.currentTime = 0;
+  suaraSalah.play();
+
+  el.classList.add("input-salah");
+  setTimeout(()=>{
+    el.classList.remove("input-salah");
+  },300);
+}
+
+function efekBenar(){
+  suaraTing.currentTime = 0;
+  suaraTing.play();
+}
+
+let totalBintang = 0;
+const maksimalBintang = 6;
+
+function updateBintang() {
+  let tampilan = "";
+  for (let i = 0; i < maksimalBintang; i++) {
+    tampilan += i < totalBintang ? "⭐" : "☆";
+  }
+  document.getElementById("bintangGlobal").innerText = tampilan;
+}
+
+function tampilTransisi(){
+  document.getElementById("level1").style.display = "none";
+  document.getElementById("transisi").style.display = "block";
+}
+
+function lanjutKeLevel2(){
+  document.getElementById("transisi").style.display = "none";
+  mulaiLevel2();
+}
+
+function cekLevel1(){
+  const textarea = document.getElementById("jawabanLevel1");
+  const feedback = document.getElementById("feedbackLevel1");
+  let jawaban = textarea.value.trim();
+}
+
+// ================= DATA =================
+const soalLevel1 = [
+ {gambar:"gambar/Ibu_memasak.png", kalimat:"ibu memasak di dapur"},
+ {gambar:"gambar/menonton_tv.png", kalimat:"ayah, ibu dan adit menonton tv"},
+ {gambar:"gambar/Anak_berenang.png", kalimat:"lala dan bunga bermain di kolam renang"}
+];
+
+const soalLevel2 = [
+ {gambar:"gambar/Kucing_bermain.png", kalimat:"kucing bermain bola"},
+ {gambar:"gambar/Anak_belajar.png", kalimat:"Rendi dan salsa belajar bersama"},
+ {gambar:"gambar/Guru_mengajar.png", kalimat:"bu guru sedang mengajar di depan kelas"}
+];
+
+// ================ VAR ===================
+let indexSoal = 0;
+let langkah = 0; // 0 titik, 1 kapital
+
+
+function mulaiLevel1(){
+  document.getElementById("menuAwal").style.display="none";
+  document.getElementById("level1").style.display="block";
+  tampilSoal();
+}
+
+function tampilSoal(){
+  const data = soalLevel1[indexSoal];
+
+  document.getElementById("gambarL1").src = data.gambar;
+  document.getElementById("kalimatSalah").innerText = data.kalimat;
+
+  // ⬇️ SELALU set kalimat awal dari soal baru
+  if (langkah === 0) {
+  kalimatAktif = data.kalimat;
+}
+
+document.getElementById("jawaban").value = kalimatAktif;
+document.getElementById("feedback").innerText = "";
+updateArahan();
+
+}
+
+
+
+function updateArahan(){
+  const teks = langkah===0
+    ?"Langkah 1: Tambahkan tanda titik di akhir kalimat."
+    :"Langkah 2: Perbaiki huruf kapital di awal kalimat.";
+  document.getElementById("arahan").innerText=teks;
+}
+
+function kapitalNama(teks){
+  let kata = teks.split(" ");
+  return kata.map(k => {
+    let bersih = k.replace(",", "");
+    if(daftarNama.includes(bersih.charAt(0).toUpperCase() + bersih.slice(1))){
+      return bersih.charAt(0).toUpperCase() + bersih.slice(1);
+    }
+    return k;
+  }).join(" ");
+}
+
+function cekJawaban(){
+  const textarea = document.getElementById("jawaban");
+  const feedback = document.getElementById("feedback");
+  let teks = textarea.value.trim();
+
+  if(teks === ""){
+    feedback.innerText = "❌ Tuliskan kalimat.";
+    efekSalah(textarea);
+    return;
+  }
+
+  // ===== LANGKAH 1: TITIK =====
+  if(langkah === 0){
+    if(!teks.endsWith(".")){
+      feedback.innerText = "❌ Tambahkan tanda titik di akhir kalimat.";
+      efekSalah(textarea);
+      return;
+    }
+
+    feedback.innerText = "✅ Bagus! Tanda titik sudah benar.";
+    efekBenar();
+
+    kalimatAktif = teks;
+    langkah = 1;
+
+    setTimeout(tampilSoal, 600);
+    return;
+  }
+
+  // ===== LANGKAH 2: KAPITAL =====
+  let hasilKapital =
+    kapitalNama(teks).charAt(0).toUpperCase() +
+    kapitalNama(teks).slice(1);
+
+  if(teks !== hasilKapital){
+    feedback.innerText =
+      "❌ Perhatikan huruf kapital pada awal kalimat dan nama.";
+    efekSalah(textarea);
+    return;
+  }
+
+  feedback.innerText = "🎉 Hebat! Kalimat sudah benar.";
+  efekBenar();
+
+  totalBintang++;
+  updateBintang();
+
+  langkah = 0;
+  indexSoal++;
+  kalimatAktif = "";
+
+  setTimeout(() => {
+    if(indexSoal >= soalLevel1.length){
+      tampilTransisi();
+    } else {
+      tampilSoal();
+    }
+  }, 800);
+}
+
+function mulaiLevel2(){
+  document.getElementById("level2").style.display="block";
+  tampilLevel2();
+}
+
+let indexL2=0;
+function tampilLevel2(){
+  const d = soalLevel2[indexL2];
+  document.getElementById("gambarL2").src=d.gambar;
+  document.getElementById("kalimatL2").innerText=d.kalimat;
+  document.getElementById("jawabanL2").value="";
+  document.getElementById("feedbackL2").innerText="";
+}
+
+function cekLevel2(){
+  const textarea = document.getElementById("jawabanL2");
+  const feedback = document.getElementById("feedbackL2");
+  let t = textarea.value.trim();
+
+  if(t.length < 5){
+    feedback.innerText = "❌ Kalimat terlalu pendek.";
+    efekSalah(textarea);
+    return;
+  }
+
+  if(!t.endsWith(".")){
+    feedback.innerText = "❌ Harus diakhiri titik.";
+    efekSalah(textarea);
+    return;
+  }
+
+  if(t[0] !== t[0].toUpperCase()){
+    feedback.innerText = "❌ Huruf awal harus kapital.";
+    efekSalah(textarea);
+    return;
+  }
+
+  // ✅ BENAR
+  feedback.innerText = "🌟 Kalimatmu sudah sangat baik!";
+  efekBenar();
+
+  totalBintang++;
+ updateBintang();
+
+  console.log("Total bintang sekarang:", totalBintang);
+
+  indexL2++;
+
+  setTimeout(() => {
+    if(indexL2 >= soalLevel2.length){
+      document.getElementById("level2").style.display = "none";
+      document.getElementById("hasil").style.display = "block";
+      document.getElementById("hasilBintang").innerText =
+        document.getElementById("bintangGlobal").innerText;
+    } else {
+      tampilLevel2();
+    }
+  }, 700);
+}
+
+
+function lanjutKeLevel2(){
+  document.getElementById("transisi").style.display = "none";
+  mulaiLevel2(); // sudah mengatur display sendiri
+}
+
+
+</script>
+
+</body>
+</html>

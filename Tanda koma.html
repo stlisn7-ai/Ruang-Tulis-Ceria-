@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Ruang Tulis Ceria – Tanda Koma</title>
+  <style>
+    body 
+    {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      padding: 20px;
+    }
+    .box {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 600px;
+      margin: auto;
+      margin-bottom: 20px;
+    }
+    .menu-btn {
+      display: inline-block;
+      margin-right: 10px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 6px;
+      background: #4CAF50;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .menu-btn.blue {
+      background: #2196F3;
+    }
+    .latihan {
+      display: none;
+    }
+    
+    .btn-kembali{
+  display: inline-block;
+  padding: 10px 16px;
+  background: #f1f1f1;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+}
+  </style>
+
+  <style>
+/* Style body, box, tombol, input, dsb. */
+@keyframes shake {
+  0% { transform: translateX(0px); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-5px); }
+  100% { transform: translateX(0px); }
+}
+</style>
+
+</head>
+<body>
+  
+
+<!-- MATERI -->
+ <div class="box" style="text-align:center;">
+  <h2>🌟 Bintang Belajarku</h2>
+  <p style="font-size:24px;">
+    <span id="bintangGlobal">☆☆☆☆☆☆</span>
+  </p>
+</div>
+
+<div class="box">
+  <h2>📘 Ayo Kenalan dengan Tanda Koma!</h2>
+
+  <p>Tanda Koma (,) digunakan untuk memberi jeda agar kalimat lebih jelas.</p>
+  <p>Biasanya dipakai untuk:</p>
+  <ol>
+    <li>Daftar benda → “Aku membeli apel, pisang, dan jeruk”</li>
+    <li>Keterangan waktu / tempat pendek → “Hari ini, aku bermain di taman”</li>
+  </ol>
+    
+  <p><b>Contoh:</b></p>
+  <p>✔️ Aku membeli apel, pisang, dan jeruk.</p>
+  <p>✔️ Hari ini, aku bermain di taman.</p>
+  <p>❌ Aku membeli apel pisang dan jeruk <i>(salah karena tidak ada koma untuk memisahkan daftar benda)</i></p>
+
+  <hr>
+
+  <p><b>Pilih kegiatan:</b></p>
+  <button class="menu-btn" onclick="bukaLatihan('latihan1')">
+    ✏️ Latihan 1
+  </button>
+  <button class="menu-btn blue" onclick="bukaLatihan('latihan2')">
+    📝 Latihan 2
+  </button>
+</div>
+
+<a href="Dashboar.html" class="btn-kembali">
+  ⬅️ Kembali ke Dashboard
+</a>
+
+<!-- LATIHAN 1 -->
+<div class="box latihan" id="latihan1">
+  <h2>✏️ Latihan 1</h2>
+  <p>
+<p id="instruksiLatihan1">
+🌟 Ayo berlatih! Pilih kalimat yang sudah memakai <b>tanda koma</b> dengan benar ya.
+</p>
+  </p>
+
+  <p id="soal"></p>
+
+  <button id="btnA" class="menu-btn" onclick="cekJawaban(true)">A</button>
+  <button id="btnB" class="menu-btn blue" onclick="cekJawaban(false)">B</button>
+
+  <p id="feedback" style="font-weight:bold; margin-top:15px;"></p>
+
+  <button id="nextBtn" class="menu-btn" style="display:none;" onclick="soalBerikutnya()">
+    Soal Selanjutnya ➡️
+  </button>
+</div>
+
+<!-- LATIHAN 2 -->
+<div class="box latihan" id="latihan2">
+  <h2>✏️ Latihan 2</h2>
+<p id="instruksiLatihan2">
+  ✏️ Ayo menulis! Tulis kembali kalimat berikut dengan tanda koma yang benar ya 😊
+</p>
+<p id="kalimatLatihan2" style="font-size:18px; font-weight:bold;"></p>
+
+<input
+  type="text"
+  id="jawabanSiswa"
+  placeholder="Ketik jawabanmu di sini..."
+  style="width:100%; padding:10px; font-size:16px;"
+/>
+
+<p id="feedbackLatihan2" style="font-weight:bold; margin-top:15px;"></p>
+
+<button 
+  class="menu-btn"
+  id="tombolCekLatihan2"
+   onclick="cekLatihan2()"
+>
+  ✅ Cek Jawaban
+</button>
+
+<button
+  class="menu-btn"
+  id="tombolLatihan2"
+  onclick="soalLatihan2Berikutnya()"
+  style="display:none;"
+>
+  ➡️ Soal Berikutnya
+</button>
+
+</div>
+
+  <button class="menu-btn" onclick="location.reload()">
+    🔄 Belajar Lagi
+  </button>
+</div>
+
+<div class="box" id="layarAkhir" style="display:none; text-align:center;">
+  <h2>🎉 SELAMAT!</h2>
+  <p style="font-size:20px;">
+    Kamu berhasil mengumpulkan semua bintang ⭐⭐⭐⭐⭐⭐
+  </p>
+  <p>
+    Kamu sudah belajar tanda titik dengan sangat hebat 💖
+  </p>
+
+<script>
+  const suaraSalah = new Audio("https://assets.mixkit.co/active_storage/sfx/315/315-preview.mp3"); // suara salah/getar
+
+  const suaraTing = new Audio(
+    "https://assets.mixkit.co/active_storage/sfx/2000/2000-preview.mp3"
+  );
+
+  let sudahDapatBintang = false;
+  let totalBintang = 0;
+const maksimalBintang = 6;
+function updateBintang() {
+  let tampilan = "";
+
+  for (let i = 0; i < maksimalBintang; i++) {
+    if (i < totalBintang) {
+      tampilan += "⭐";
+    } else {
+      tampilan += "☆";
+    }
+  }
+
+  document.getElementById("bintangGlobal").innerText = tampilan;
+  
+  }
+
+  function efekSalah() {
+  const input = document.getElementById("jawabanSiswa");
+  input.style.border = "2px solid red";
+  input.style.animation = "shake 0.3s";
+  
+  setTimeout(() => {
+    input.style.border = "";
+    input.style.animation = "";
+  }, 300);
+}
+
+
+  let indexSoal = 0;
+
+  const soalLatihan1 = [
+    {
+      teks: "Manakah kalimat yang benar?<br><br>A. Aku membeli apel pisang dan jeruk<br>B. Aku membeli apel, pisang, dan jeruk",
+      jawabanBenar: false // A salah, B benar
+    },
+    {
+      teks: "Manakah kalimat yang benar?<br><br>A. Hari ini aku bermain di taman<br>B. Hari ini, aku bermain di taman",
+      jawabanBenar: false // A salah, B benar
+    },
+    {
+      teks: "Manakah kalimat yang benar?<br><br>A. Aku suka kucing, anjing, burung<br>B. Aku suka kucing anjing burung",
+      jawabanBenar: true // A benar, B salah
+    } 
+  ];
+
+  function disablePilihan() {
+  document.getElementById("btnA").disabled = true;
+  document.getElementById("btnB").disabled = true;
+}
+
+ function bukaLatihan(id) {
+  document.getElementById("latihan1").style.display = "none";
+  document.getElementById("latihan2").style.display = "none";
+  document.getElementById(id).style.display = "block";
+
+  if (id === "latihan1") {
+    indexSoal = 0;
+    tampilSoal();
+  }
+
+  if (id === "latihan2") {
+    indexLatihan2 = 0;
+    tampilLatihan2();
+  }
+}
+
+
+  function tampilSoal() {
+    sudahDapatBintang = false;
+    document.getElementById("btnA").disabled = false;
+    document.getElementById("btnB").disabled = false;
+
+    document.getElementById("soal").innerHTML = soalLatihan1[indexSoal].teks;
+    document.getElementById("feedback").innerText = "";
+    document.getElementById("nextBtn").style.display = "none";
+  }
+
+  function cekJawaban(pilihan) {
+    const benar = soalLatihan1[indexSoal].jawabanBenar;
+
+    if (pilihan === benar) {
+      document.getElementById("feedback").innerText =
+        "🎉 Hebat! Jawabanmu sudah tepat.";
+      document.getElementById("nextBtn").style.display = "inline-block";
+
+    if (!sudahDapatBintang) {
+    totalBintang++;
+    updateBintang();
+    sudahDapatBintang = true;
+    suaraTing.play();
+
+      document.getElementById("tombolLatihan2").style.display = "block"
+    } 
+    } else {
+      document.getElementById("feedback").innerText =
+        "❌ Yuk coba lagi, perhatikan tanda komanya yaa.";
+
+       // Tambahkan efek visual + suara salah
+       efekSalah();   // efek input atau tombol “shake”
+       suaraSalah.play(); // suara getar
+    }
+  }
+
+  function soalBerikutnya() {
+    indexSoal++;
+    if (indexSoal < soalLatihan1.length) {
+      tampilSoal();
+    } else {
+  document.getElementById("soal").innerText =
+    "🎊 Latihan selesai!";
+
+  document.getElementById("feedback").innerText =
+    "Kamu sudah belajar tanda koma dengan sangat baik. Terima kasih sudah berusaha! 🌟";
+
+  // SEMBUNYIKAN BAGIAN LATIHAN
+  document.getElementById("instruksiLatihan1").style.display = "none";
+  document.getElementById("btnA").style.display = "none";
+  document.getElementById("btnB").style.display = "none";
+  document.getElementById("nextBtn").style.display = "none";
+
+  updateBintang();
+  cekSelesai();
+     }
+}
+  
+
+const soalLatihan2 = [
+  { kalimat: "Aku membeli pensil buku dan penghapus",
+    jawabanBenar: "Aku membeli pensil, buku, dan penghapus"},
+  { kalimat: "Hari ini aku pergi ke pasar dengan ibu",
+    jawabanBenar: "Hari ini, aku pergi ke pasar dengan ibu"},
+  { kalimat: "Aku makan nasi ayam dan sayur",
+    jawabanBenar: "Aku makan nasi, ayam, dan sayur" }
+];
+
+let indexLatihan2 = 0;
+
+function tampilLatihan2() {
+  sudahDapatBintang = false;
+  document.getElementById("kalimatLatihan2").innerText =
+    soalLatihan2[indexLatihan2].kalimat;
+
+  document.getElementById("jawabanSiswa").value = "";
+  document.getElementById("feedbackLatihan2").innerText = "";
+
+  // 🔒 sembunyikan tombol dulu
+  document.getElementById("tombolLatihan2").style.display = "none";
+}
+
+function cekLatihan2() {
+  const jawaban = document.getElementById("jawabanSiswa").value.trim();
+  const feedback = document.getElementById("feedbackLatihan2");
+
+ // ambil jawaban benar dari properti objek
+const jawabanBenar = soalLatihan2[indexLatihan2].jawabanBenar;
+
+if (jawaban === jawabanBenar) {
+    feedback.innerText = "🎉 Hebat! Kamu sudah menulis dengan tanda koma yang benar.";
+
+    if (!sudahDapatBintang) {
+    totalBintang++;
+    updateBintang();
+    sudahDapatBintang = true;
+    suaraTing.play();
+    }
+    if (indexLatihan2 < soalLatihan2.length - 1) {
+      document.getElementById("tombolLatihan2").style.display = "inline-block";
+    } else {
+      document.getElementById("tombolLatihan2").style.display = "none";
+      soalLatihan2Berikutnya();
+    }
+
+} else {
+    feedback.innerText = "❌ Jawaban belum tepat. Coba periksa tanda koma di kalimat ya 😊";
+    document.getElementById("tombolLatihan2").style.display = "none";
+
+    efekSalah();
+    suaraSalah.play();
+}
+}
+
+function soalLatihan2Berikutnya() {
+  indexLatihan2++;
+
+  if (indexLatihan2 < soalLatihan2.length) {
+    tampilLatihan2();
+  } else {
+    document.getElementById("kalimatLatihan2").innerText = "🎊 Latihan selesai!";
+    document.getElementById("feedbackLatihan2").innerText =
+      "Kamu hebat! Terima kasih sudah berlatih menulis ✨";
+
+    // SEMBUNYIKAN SEMUA KONTROL LATIHAN 2
+    document.getElementById("instruksiLatihan2").style.display = "none";
+    document.getElementById("jawabanSiswa").style.display = "none";
+    document.getElementById("tombolCekLatihan2").style.display = "none";
+    document.getElementById("tombolLatihan2").style.display = "none";
+
+    updateBintang(); // pastikan bintang terakhir ditampilkan
+    cekSelesai();   // layar akhir muncul jika total bintang sudah lengkap
+  }
+}
+
+
+function cekSelesai() {
+  if (totalBintang >= 6) {
+    document.getElementById("layarAkhir").style.display = "block";
+
+    document.querySelectorAll(".box").forEach(box => {
+      if (box.id !== "layarAkhir") {
+        box.style.display = "none";
+      }
+    });
+  }
+}
+
+</script>
+
+</body>
+</html>

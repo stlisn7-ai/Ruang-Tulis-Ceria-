@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Ruang Tulis Ceria – Tanda Koma & SPOK</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      padding: 20px;
+    }
+    .box {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 600px;
+      margin: auto;
+      margin-bottom: 20px;
+    }
+    .menu-btn {
+      display: inline-block;
+      margin-right: 10px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 6px;
+      background: #4CAF50;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .menu-btn.blue { background: #2196F3; }
+    .latihan { display: none; }
+
+    @keyframes shake {
+      0% { transform: translateX(0px); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-5px); }
+      100% { transform: translateX(0px); }
+    }
+
+    .btn-kembali{
+  display: inline-block;
+  padding: 10px 16px;
+  background: #f1f1f1;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+}
+  </style>
+</head>
+<body>
+
+<!-- Bintang Global -->
+<div class="box" style="text-align:center;">
+  <h2>🌟 Bintang Belajarku</h2>
+  <p style="font-size:24px;"><span id="bintangGlobal">☆☆☆☆☆☆</span></p>
+</div>
+
+<!-- Materi SPOK -->
+<div class="box">
+  <h2>📘 Ayo Kenalan dengan Kalimat SPOK!</h2>
+  <p>Kalimat SPOK adalah kalimat yang terdiri dari:</p>
+  <ul>
+    <li><b>Subjek (S)</b>: siapa yang melakukan</li>
+    <li><b>Predikat (P)</b>: apa yang dilakukan</li>
+    <li><b>Objek (O)</b>: apa yang dikenai atau diterima</li>
+    <li><b>Keterangan (K)</b>: kapan, di mana, atau bagaimana</li>
+  </ul>
+  <p><b>Contoh:</b></p>
+  <ol>
+    <li>
+      Aku makan nasi di rumah.
+      <ul>
+        <li><b>Subjek (S)</b>: Aku</li>
+        <li><b>Predikat (P)</b>: makan</li>
+        <li><b>Objek (O)</b>: nasi</li>
+        <li><b>Keterangan (K)</b>: di rumah</li>
+      </ul>
+    </li>
+    <li>
+      Rina bermain bola di taman.
+      <ul>
+        <li><b>Subjek (S)</b>: Rina</li>
+        <li><b>Predikat (P)</b>: bermain</li>
+        <li><b>Objek (O)</b>: bola</li>
+        <li><b>Keterangan (K)</b>: di taman</li>
+      </ul>
+    </li>
+  </ol>
+
+  <hr>
+  <p><b>Pilih kegiatan:</b></p>
+  <button class="menu-btn" onclick="bukaLatihan('latihan1')">✏️ Latihan 1</button>
+  <button class="menu-btn blue" onclick="bukaLatihan('latihan2')">📝 Latihan 2</button>
+</div>
+
+<a href="Dashboar.html" class="btn-kembali">
+  ⬅️ Kembali ke Dashboard
+</a>
+
+<!-- LATIHAN 1 -->
+<div class="box latihan" id="latihan1">
+  <h2>✏️ Latihan 1</h2>
+  <p id="instruksiLatihan1">🌟 Ayo berlatih! Pilih kalimat yang sudah memakai <b>menggunakan subjek, predikat, objek dan keterangan</b> dengan benar ya.</p>
+  <p id="soal"></p>
+
+  <button id="btnA" class="menu-btn" onclick="cekJawaban(true)">A</button>
+  <button id="btnB" class="menu-btn blue" onclick="cekJawaban(false)">B</button>
+
+  <p id="feedback" style="font-weight:bold; margin-top:15px;"></p>
+  <button id="nextBtn" class="menu-btn" style="display:none;" onclick="soalBerikutnya()">Soal Selanjutnya ➡️</button>
+</div>
+
+<!-- LATIHAN 2 -->
+<div class="box latihan" id="latihan2">
+  <h2>✏️ Latihan 2 – Susun SPOK!</h2>
+  <p id="instruksiLatihan2">🌟 Ayo susun kata-kata agar menjadi kalimat yang benar!</p>
+  <div id="kataContainer" style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:15px;"></div>
+
+  <button class="menu-btn" id="tombolCekLatihan2" onclick="cekLatihan2()">✅ Cek Jawaban</button>
+  <p id="feedbackLatihan2" style="font-weight:bold; margin-top:15px;"></p>
+
+  <button
+  class="menu-btn"
+  id="tombolLatihan2"
+  onclick="soalLatihan2Berikutnya()"
+  style="display:none;"
+>
+  ➡️ Soal Berikutnya
+</button>
+
+</div>
+
+  <button class="menu-btn" onclick="location.reload()">
+    🔄 Belajar Lagi
+  </button>
+</div>
+
+<div class="box" id="layarAkhir" style="display:none; text-align:center;">
+  <h2>🎉 SELAMAT!</h2>
+  <p style="font-size:20px;">
+    Kamu berhasil mengumpulkan semua bintang ⭐⭐⭐⭐⭐⭐
+  </p>
+  <p>
+    Kamu sudah belajar tanda titik dengan sangat hebat 💖
+  </p>
+</div>
+
+<script>
+const suaraSalah = new Audio("https://assets.mixkit.co/active_storage/sfx/315/315-preview.mp3");
+const suaraTing = new Audio("https://assets.mixkit.co/active_storage/sfx/2000/2000-preview.mp3");
+
+let sudahDapatBintang = false;
+let totalBintang = 0;
+const maksimalBintang = 6;
+
+function updateBintang() {
+  let tampilan = "";
+  for (let i = 0; i < maksimalBintang; i++) {
+    tampilan += i < totalBintang ? "⭐" : "☆";
+  }
+  document.getElementById("bintangGlobal").innerText = tampilan;
+}
+
+// ----- Efek salah khusus latihan 1 (tombol) -----
+function efekSalahLatihan1() {
+  const btnA = document.getElementById("btnA");
+  const btnB = document.getElementById("btnB");
+  [btnA, btnB].forEach(b => {
+    b.style.animation = "shake 0.3s";
+  });
+  setTimeout(() => { [btnA, btnB].forEach(b => b.style.animation = ""); }, 300);
+}
+
+// ----- Efek salah khusus latihan 2 (drag & drop) -----
+function efekSalahLatihan2() {
+  const container = document.getElementById("kataContainer");
+  container.style.border = "2px solid red";
+  container.style.animation = "shake 0.3s";
+  setTimeout(() => { container.style.border = ""; container.style.animation = ""; }, 300);
+}
+
+// ----- Latihan 1 -----
+let indexSoal = 0;
+const soalLatihan1 = [
+  { teks:"Manakah kalimat yang benar?<br><br>A. Ibu memasak nasi di dapur<br>B. Ibu memasak", jawabanBenar:true },
+  { teks:"Manakah kalimat yang benar?<br><br>A. Aku pergi ke sekolah<br>B. Pergi aku ke sekolah", jawabanBenar:true },
+  { teks:"Manakah kalimat yang benar?<br><br>A. Ali bermain bola di taman<br>B. Ali bermain", jawabanBenar:true }
+];
+
+function tampilSoal() {
+  sudahDapatBintang = false;
+  document.getElementById("btnA").disabled = false;
+  document.getElementById("btnB").disabled = false;
+  document.getElementById("soal").innerHTML = soalLatihan1[indexSoal].teks;
+  document.getElementById("feedback").innerText = "";
+  document.getElementById("nextBtn").style.display = "none";
+}
+
+function cekJawaban(pilihan) {
+  const benar = soalLatihan1[indexSoal].jawabanBenar;
+  const feedback = document.getElementById("feedback");
+
+  if (pilihan === benar) {
+    feedback.innerText = "🎉 Hebat! Jawabanmu benar.";
+    document.getElementById("nextBtn").style.display = "inline-block";
+    if (!sudahDapatBintang) {
+  totalBintang++;
+  updateBintang();
+  sudahDapatBintang = true;
+   suaraTing.play();
+}
+
+  } else {
+    feedback.innerText = "❌ Yuk coba lagi, perhatikan huruf kapitalnya yaa.";
+    efekSalahLatihan1();
+    suaraSalah.play();
+  }
+}
+
+function soalBerikutnya() {
+  indexSoal++;
+  if (indexSoal < soalLatihan1.length) {
+    tampilSoal();
+  } else {
+    document.getElementById("soal").innerText = "🎊 Latihan selesai!";
+    document.getElementById("feedback").innerText = "Kamu sudah belajar tanda koma dengan sangat baik. 🌟";
+    document.getElementById("instruksiLatihan1").style.display = "none";
+    document.getElementById("btnA").style.display = "none";
+    document.getElementById("btnB").style.display = "none";
+    document.getElementById("nextBtn").style.display = "none";
+    updateBintang();
+    cekSelesai();
+  }
+}
+
+// ----- Latihan 2 -----
+const soalLatihan2 = [
+  { kata:["Aku","makan","nasi","di rumah"], jawabanBenar:["Aku","makan","nasi","di rumah"] },
+  { kata:["Aku","membaca","buku","di perpustakaan"], jawabanBenar:["Aku","membaca","buku","di perpustakaan"] },
+  { kata:["Aku","menyiram","bunga","di kebun"], jawabanBenar:["Aku","menyiram","bunga","di kebun"] }
+];
+let indexLatihan2 = 0;
+
+function acakArray(array) { return array.sort(()=>Math.random()-0.5); }
+
+function tampilLatihan2() {
+  sudahDapatBintang = false;
+
+  const container = document.getElementById("kataContainer");
+  container.innerHTML = "";
+  document.getElementById("feedbackLatihan2").innerText = "";
+
+  const kataAcak = acakArray([...soalLatihan2[indexLatihan2].kata]);
+  kataAcak.forEach(k => {
+    const div = document.createElement("div");
+    div.innerText = k;
+    div.className = "kata draggable";
+    div.draggable = true;
+    div.style.padding = "8px 12px";
+    div.style.background = "#4CAF50";
+    div.style.color = "white";
+    div.style.borderRadius = "6px";
+    div.style.cursor = "grab";
+    div.addEventListener("dragstart", dragStart);
+    div.addEventListener("dragover", dragOver);
+    div.addEventListener("drop", drop);
+    container.appendChild(div);
+  });
+}
+
+// Drag & Drop
+let draggedItem = null;
+function dragStart(e){ draggedItem=e.target; }
+function dragOver(e){ e.preventDefault(); }
+function drop(e){ 
+  e.preventDefault();
+  if(e.target.className.includes("kata") && e.target !== draggedItem){
+    const container=e.target.parentNode;
+    let nodes=Array.from(container.childNodes);
+    const draggedIndex=nodes.indexOf(draggedItem);
+    const targetIndex=nodes.indexOf(e.target);
+    if(draggedIndex<targetIndex){ container.insertBefore(draggedItem,e.target.nextSibling); }
+    else { container.insertBefore(draggedItem,e.target); }
+  }
+}
+
+function cekLatihan2(){
+  const container = document.getElementById("kataContainer");
+  const urutan = Array.from(container.childNodes).map(k => k.innerText);
+  const jawabanBenar = soalLatihan2[indexLatihan2].jawabanBenar;
+  const feedback = document.getElementById("feedbackLatihan2");
+
+  if(JSON.stringify(urutan) === JSON.stringify(jawabanBenar)){
+    feedback.innerText = "🎉 Hebat! Susunan SPOK sudah benar.";
+    if (!sudahDapatBintang) {
+  totalBintang++;
+  updateBintang();
+  sudahDapatBintang = true;
+  suaraTing.play();
+}
+
+
+    // Tampilkan tombol untuk lanjut ke soal berikutnya
+    document.getElementById("tombolLatihan2").style.display = "inline-block";
+    document.getElementById("tombolLatihan2").onclick = function() {
+      document.getElementById("tombolLatihan2").style.display = "none";
+      soalLatihan2Berikutnya();
+    }
+
+  } else {
+    feedback.innerText = "❌ Susunan belum benar, coba lagi ya!";
+    efekSalahLatihan2();
+    suaraSalah.play();
+  }
+}
+
+
+function soalLatihan2Berikutnya(){
+  indexLatihan2++;
+  if(indexLatihan2<soalLatihan2.length){ tampilLatihan2(); }
+  else { cekSelesai(); }
+}
+
+// ----- Fungsi umum -----
+function bukaLatihan(id){
+  document.getElementById("latihan1").style.display="none";
+  document.getElementById("latihan2").style.display="none";
+  document.getElementById(id).style.display="block";
+  if(id==="latihan1"){ indexSoal=0; tampilSoal(); }
+  if(id==="latihan2"){ indexLatihan2=0; tampilLatihan2(); }
+}
+
+function cekSelesai(){
+  if (totalBintang >= 6) {
+    document.getElementById("layarAkhir").style.display = "block";
+
+    document.querySelectorAll(".box").forEach(box => {
+      if (box.id !== "layarAkhir") {
+        box.style.display = "none";
+      }
+    });
+  }
+}
+
+  
+// Jalankan latihan 2 pertama kali
+indexLatihan2=0;
+tampilLatihan2();
+
+</script>
+</body>
+</html>
